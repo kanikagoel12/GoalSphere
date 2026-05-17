@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: goal-portal-db
+    environment:
+      POSTGRES_DB: goal_portal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "120705"
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
